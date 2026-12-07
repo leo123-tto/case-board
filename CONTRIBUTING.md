@@ -107,4 +107,4 @@ PR 里如果发现真实数据,Reviewer 必须直接拒绝。
 
 本项目以 [PolyForm Noncommercial License 1.0.0](./LICENSE) 授权(非商用免费,商用须取得版权人书面授权)。
 
-提交贡献即表示你同意:你的贡献同样以 PolyForm Noncommercial License 1.0.0 授权,并**授予版权人(刘成 / 江苏漫修律师事务所)以其他条款(含商业授权)对你的贡献再许可的权利** —— 这是项目能对外提供商业授权所必需的。
+提交贡献即表示你同意:你的贡献同样以 PolyForm Noncommercial License 1.0.0 授权,并**授予版权人(刘成 / Liu Cheng)以其他条款(含商业授权)对你的贡献再许可的权利** —— 这是项目能对外提供商业授权所必需的。

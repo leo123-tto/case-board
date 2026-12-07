@@ -1,238 +1,141 @@
 # 案件看板 · CaseBoard
 
-> 律师个人案件可视化看板,本地优先,不改动你的源文件。
-> 把散落在文件夹里的诉讼材料,一眼看清「这个案件现在到哪一步」。
+> **免费律师案件管理软件 & 本地优先法律 AI 办案工作台（macOS · Windows）**  
+> **不动你的源文件（原始文件只读）**，把散落在几十个文件夹里的案卷、开庭/保全期限、法律文书写作与 AI 助手，收进同一块桌面看板。
 
-> [!IMPORTANT]
-> **新一代「案件看板 New」(0.5)已发布**:面向个人律师和小团队的本地优先 AI 办案工作台(法律 AI 工作台),支持 macOS 与 Windows,安装包免费,原始文件只读。
-> 下载、安装说明与视频教程:**[lawtools.top](https://lawtools.top/?utm_source=github&utm_medium=readme&utm_campaign=caseboard)**。本仓库是 0.4.x 的开源源码,0.5 是推倒重写的新软件,不在本仓库。
+[![Website](https://img.shields.io/badge/官网免费下载-lawtools.top-c6f36b?style=flat-square&labelColor=121212)](https://lawtools.top/?utm_source=github&utm_medium=readme&utm_campaign=caseboard)
+[![Online Demo](https://img.shields.io/badge/免下载在线演示-15步体验-2ea44f?style=flat-square)](https://lawtools.top/demo/index.html?utm_source=github&utm_medium=readme&utm_campaign=caseboard)
+[![Video Tutorials](https://img.shields.io/badge/视频教程-9集从零上手-blue?style=flat-square)](https://lawtools.top/tutorials/index.html?utm_source=github&utm_medium=readme&utm_campaign=caseboard)
+[![Author Site](https://img.shields.io/badge/作者主页-ajkb.app-555555?style=flat-square)](https://ajkb.app/?utm_source=github&utm_medium=readme&utm_campaign=caseboard)
+[![License](https://img.shields.io/badge/0.4.x_源码许可-PolyForm_Noncommercial_1.0.0-orange?style=flat-square)](./LICENSE)
 
-[![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-orange.svg)](./LICENSE)
-[![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey.svg)](#安装)
-[![Stack](https://img.shields.io/badge/stack-Tauri%202%20%2B%20React%2019-1abc9c.svg)](#技术栈)
+[中文文档](#定位与核心价值) · [English Summary](#english-summary) · [下载 0.5 免费新版](https://lawtools.top/download/index.html?utm_source=github&utm_medium=readme&utm_campaign=caseboard) · [横向对比](#与-excel飞书网页版-ai-有什么区别) · [常见问题 FAQ](#常见问题-faq)
 
 ---
 
-## 是什么
+> [!IMPORTANT]
+> ### 正在找直接可用的最新版本？请直接前往官网免费下载「案件看板 New（0.5 系列）」
+> - **当前公开版本**：案件看板 New `0.5` 系列（推倒重写的新一代桌面办案工作台），**安装包持续免费更新**，支持 **macOS 13+（Apple 芯片）** 与 **Windows 10/11（64 位）**，可与 0.4 老版并排安装、数据互不影响。
+> - **官方直达入口**：
+>   - 立即下载：**[lawtools.top/download](https://lawtools.top/download/index.html?utm_source=github&utm_medium=readme&utm_campaign=caseboard)**
+>   - 先看效果（免下载）：**[15 步在线交互演示](https://lawtools.top/demo/index.html?utm_source=github&utm_medium=readme&utm_campaign=caseboard)** · **[9 集从零上手视频教程](https://lawtools.top/tutorials/index.html?utm_source=github&utm_medium=readme&utm_campaign=caseboard)**
+>   - 不会装 / 怕系统拦截：支持让 WorkBuddy 等 AI 软件读取 [`install/agent.txt`](https://lawtools.top/install/agent.txt) 一句话自动代装。
+> - **关于本仓库**：本仓库完整保留 **CaseBoard `0.4.x` 历史版本的开源源码**（Tauri 2 + React 19 + Rust，供学习、审计架构与非商业自编译）；`0.5` 起为闭源免费桌面软件，源码不在本仓库。
 
-CaseBoard 是面向个人律师和小团队的**案件进展可视化看板**,定位:取代 Excel 案件登记表。
+---
 
-- **打开 App 一眼看清** 案件在哪个阶段、关键信息是什么 —— 不用再去源文件夹翻
-- **当前阶段的信息显示在最前** —— 在执行就显执行卡,在审理就显审理卡
-- **关键信息 LLM 自动抽取** —— 用户不用手填字段
-- **本地优先** —— 源文件只读不动;关键信息抽取 / OCR 默认走云端(DeepSeek / MinerU),可选配本机模型
+## 0.4.x 开源底座 vs 0.5「案件看板 New」怎么选？
 
-## 界面预览
+| 对比项 | 案件看板 New（0.5 系列 · 推荐日常办案） | 本仓库（0.4.x 历史开源源码） |
+|---|---|---|
+| **获取方式** | **[lawtools.top](https://lawtools.top/download/index.html?utm_source=github&utm_medium=readme&utm_campaign=caseboard)** 免费下载安装包（持续更新） | 本仓库源码自编译（0.4 安装包已停止分发） |
+| **源码与许可** | 闭源免费桌面软件（核心办案链路全部免费，少数高级能力需授权码） | 公开源码（PolyForm Noncommercial 1.0.0，非商业免费，非 OSI 开源许可） |
+| **核心能力范围** | 推倒重写：三大场景（管诉讼全流程 + 项目化写材料 + 独立 Agent 与本地知识库） | 诉讼/执行可视化看板 + LLM 全局抽 + 元典查被执行人 + 法律小工具 |
+| **平台支持** | macOS 13+（Apple 芯片）、Windows 10/11（64 位）；Intel Mac 停在 0.5.36 旧版 | 源码支持 macOS / Windows 自行构建 |
+| **适合谁** | **99% 的执业律师与办案小组**（开箱即用、零代码） | 想研究 Tauri + Rust + Legal AI 架构的开发者与技术型律师 |
+
+---
+
+## 定位与核心价值
+
+**案件看板 CaseBoard** 是由一线民商事诉讼与执行律师为自己和同行打造的**本地优先（Local-First）律师案件管理软件与法律 AI 办案工作台**，目标很直接：**取代纯靠手填的 Excel 案件登记表，让 AI 真正接进你的真实案卷文件夹。**
+
+- **不动你的源文件（原始文件只读）**：直接读取你电脑里原有的案件文件夹，不移动、不重命名、不覆盖原文件。随时卸载，卷宗分毫未损。
+- **一眼看清所有在办案件进展**：自动抽取案号、法院、案由、标的额、原被告、法官联系与关键节点，开庭、举证、上诉、财产保全续封与分期付款到期提前置顶提醒。
+- **BYOK 自备云端能力，不卖平台模型积分池**：软件本身免费，推理模型（如 DeepSeek，亦支持自定义接口 / 自部署模型）、OCR、法律数据库（如元典）由你填自己的服务商账号，按实际用量直接付给服务商；不用就不花钱。
+- **专为零代码法律人设计**：不需要懂编程、不需要建数据库，把案件文件夹拖进去就能用。
+
+## 界面预览（0.4 开源版截图 · 0.5 新版请看[官网在线演示](https://lawtools.top/demo/index.html)）
 
 | | |
 |:---:|:---:|
-| ![诉讼首页:个性化问候 + 重要日期提醒 + 在办案件卡片](./.github/assets/shot-1-dashboard.png) | ![案件详情 + 案件 AI 助手:确认案情、定位争议焦点、自动检索法规与类案](./.github/assets/shot-2-ai-agent.png) |
+| ![诉讼首页：个性化问候 + 重要日期提醒 + 在办案件卡片](./.github/assets/shot-1-dashboard.png) | ![案件详情 + 案件 AI 助手：确认案情、定位争议焦点、自动检索法规与类案](./.github/assets/shot-2-ai-agent.png) |
 | 诉讼首页 · 重要日期 + 在办案件卡片 | 案件详情 + AI 助手定位争议焦点 |
-| ![AI 生成的类案检索分析文书,所见即所得编辑、导出 HTML / Word](./.github/assets/shot-3-doc-editor.png) | ![工具模块:法律计算工具、本地知识库共享、案件自动化](./.github/assets/shot-4-toolbox.png) |
+| ![AI 生成的类案检索分析文书，所见即所得编辑、导出 HTML / Word](./.github/assets/shot-3-doc-editor.png) | ![工具模块：法律计算工具、本地知识库共享、案件自动化](./.github/assets/shot-4-toolbox.png) |
 | AI 生成文书 · 所见即所得编辑 / 导出 Word | 法律工具箱 · 计算器 / 知识库 / 自动化 |
 
-## 核心模块
+---
 
-| 模块 | 内容 |
-|:---|:---|
-| 📋 **诉讼** | 案件看板 · 11 档智能状态机(接案 / 立案中 / 仲裁中 / 待开庭 / 审理中 / 已调解 / 上诉期 / 二审 / 再审 / 执行中 / 已结案),含仲裁→一审→二审→再审审级历程 |
-| ⚖️ **执行** | 自动筛选执行中案件,独立展示:被执行人(身份证 / 地址 / 电话)/ 执行标的 / 执行节点时间轴 / 调解判决履行约定 / 执行法院联系 |
-| 💼 **非诉** | 7 类业务字段框架 + 7 问访谈引导(等同事访谈回填) |
-| 🛠 **工具** | 5 个法律小工具:律师费 / 诉讼费 / 利息执行款 / 天数 / 数字大写,带《诉讼费用交纳办法》《LPR 历史》《法释〔2020〕17 号》等法律依据 |
+## 与 Excel、飞书、网页版 AI 有什么区别？
 
-## 关键能力
+| 维度 | 案件看板 CaseBoard | Excel 案件登记表 | 飞书 / 传统律所 SaaS | 网页版 DeepSeek / ChatGPT |
+|---|---|---|---|---|
+| **如何对待原案件文件** | **直接扫描现有文件夹，原始文件只读不动** | 纯手工维护路径与表格 | 多需上传云端或按平台目录重建 | 每次对话需手动重传文件 |
+| **开庭 / 保全续封提醒** | 从传票、裁定自动提取并汇总置顶 | 手填，漏填即漏期 | 需人工填写或搭复杂流程 | 无跨案台账与到期提醒 |
+| **文书写作与案卷联动** | 同屏看案卷 + AI 辅助 + 导出 Word | 不支持 | 偏审批与固定模板 | 生成后需手动复制到 Word 重排 |
+| **费用机制** | **安装包持续免费，BYOK 按量直付服务商** | 免费 / Office 订阅 | 按人头年费或平台积分池 | 网页免费额度或月度会员 |
+| **推荐配合方式** | **个人与办案小组的日常 AI 办案主工作台** | 高度自定义的辅助统计表 | 多人审批与团队通知协作 | 零散临时问答 |
 
-### 🪄 LLM 全局抽 — 不靠规则,模型通读全案
+> 更详细的律师选型分析见官网指南：[《律师案件管理软件怎么选》](https://lawtools.top/guides/lawyer-case-management.html) · [《案件看板与 Excel、飞书怎么选》](https://lawtools.top/guides/caseboard-vs-excel-feishu.html) · [《隐私、联网与费用说明》](https://lawtools.top/guides/privacy-and-cost.html)
 
-把案件材料按格式提取并在上下文预算内组成全案语料;超大表格先生成受控摘要,长材料会分块处理,再让模型输出:
+---
 
-1. **结构化 JSON 填表** — 案号 / 法院 / 案由 / 当事人 / 法官 / 关键日期 / 收费 / 调解结果 / 案件一句话概括 全部自动填到数据库
-2. **完整案件分析报告 MD** — 资深律师助理视角的案件梳理,包含案件概况 / 当事人与代理 / 时间线 / 争议焦点 / 程序进展 / 关键日期提醒 / 法院联系 / 注意事项
+## 本仓库（0.4.x 源码）核心架构与模块
 
-对比传统"规则聚合":跨文档关联 / 反诉去污 / 同名合并 / 字段去重 全由 LLM 自动处理,**改字段只需改 prompt**,不再维护几百行规则代码。
+| 模块 | 核心实现 |
+|---|---|
+| **诉讼看板** | 11 档审理与执行状态机（接案 / 立案中 / 仲裁中 / 待开庭 / 审理中 / 已调解 / 上诉期 / 二审 / 再审 / 执行中 / 已结案），支持仲裁 → 一审 → 二审 → 再审历程 |
+| **执行专项** | 独立筛选执行案件，聚合被执行人信息、执行标的、执行节点时间轴与履行约定；支持接入元典查询企业工商、失信、限消、股权冻结与关联投资并生成风险提示报告 |
+| **LLM 全局抽** | 在上下文预算内汇总全案文字与 OCR 结果，输出结构化案件字段 JSON 与律师助理视角案件分析报告；人工修改的字段受保护不被下次覆盖 |
+| **法律计算工具箱** | 内置诉讼费、利息与执行款（LPR 历史）、律师费、天数、数字大写等工具（浏览器免安装版同样开放于 [lawtools.top/tools](https://lawtools.top/tools/index.html)） |
 
-实际耗时和成本取决于材料数量、OCR 页数、模型与网络状态;界面会显示逐份进度和失败原因。
+### 技术栈与本地构建（0.4.x）
 
-### 🔍 元典查被执行人 + LLM 风险提示报告(执行模块独占)
-
-执行案件详情页「🔍 查被执行人」按钮 → 自动从 LLM 抽出的当事人列表拿"被执行人":
-
-- **企业**:走 14 个元典端点 — 工商画像 / 失信 / 限消 / 被执行案件 / 法律文书 / 法院公告 / 开庭公告 / 股权出质 / **股权冻结**(财产线索)/ **对外投资**(关联公司)/ 工商变更 / 担保 / 行政处罚 / 经营异常 / 严重违法
-- **自然人**:走元典权威 + 普通案例库 按姓名 + 身份证号搜文书
-
-所有原始 JSON 落 `~/Library/Application Support/CaseBoard/external/<case_id>/yuandian_raw/` 不浪费(每次查询都烧元典积分,本地保留)。
-
-之后喂 DeepSeek 单次 LLM call → 输出**风险提示报告 MD**(参考资深律师风格:摘要 / 关键画像 / 被执行案件全景 / 失信限消 / 财产线索 / 核心差异与下一步行动)+ **深挖建议 JSON**(关联公司 / 新发现案号 / 第三方主体,供「🔬 深挖」按钮用)。
-
-实测一个 2 个被执行人的案件:32 个 API 调用 + 1 次 LLM ≈ 60-90 秒,报告 1000-3000 字。
-
-报告里 LLM 还会主动给出**深挖建议**(`dig_hints`)— 标出值得继续深挖的关联公司 / 新发现案号 / 第三方主体。
-
-### 🔬 P2 深挖关联公司 · 资产路径
-
-风险报告右上「🔬 深挖」按钮:按 LLM 给的深挖建议递归调元典 API:
-- **关联公司**:跑 7 个核心端点(aggregation / executions / executed_person / out_invest / frozen_equity / pledge / writ_list)
-- **新发现案号**:`search_qwal` + `search_ptal` 按案号(ah=)拿文书详情
-- **第三方主体**:按姓名搜文书
-
-P1 + P2 全部原始 JSON 拼一起 → DeepSeek 出**深查报告**,**核心差异与下一步行动**节按重要程度排序,律师直接拿来用。参考真实案件 yuandian_深查 108 行报告格式(摘要 / 主体 N · 关键画像 / 被执行案件全景 / 涉诉新发现 / 工商变更 / 财产线索 / 失信限消 / 关联公司分析 / 新发现案号 / 核心差异与下一步行动 / 数据来源)。
-
-### ⏰ 保全续封 · 上诉期 到期提醒
-
-LLM 抽 key_dates 时自动给出 `expires_at`(应用法律知识):
-- 动产 / 资金保全 → 1 年到期
-- 不动产 / 股权 → 3 年到期
-- 民事一审判决书上诉期 → 15 天
-- 民事裁定书上诉期 → 10 天
-- 调解约定还款期 → 每期单独列
-
-首页「重要日期」widget 自动按到期日排序,**< 7 天红色 · < 30 天橙色 · 已过期灰色**,避免错过续封 / 上诉关键期。
-
-### 📖 案件分析报告 → HTML / Word 一键导出
-
-详情页「案件报告」按钮 → 弹窗渲染 MD → 右上角 HTML / Word 导出:
-
-- **HTML**:陶土红 × 羊皮纸 法律文书专业风格(衬线标题 + meta pills + 案件速览 + 报告正文 + 打印优化),内嵌 CSS 单文件可分享
-- **Word**:走 macOS 原生 textutil HTML → docx,Times + 中文字体,字号符合 Word 视角(14px 正文 / 15px 一级标题 / 16px 居中大标题)
-
-### 🚀 大批量材料排队与动态并发
-
-抽取任务先进入全应用案件级队列,案内按服务状态从 8 路逐步降到 4/1 路;云端上传采用流式读取和共享节流,避免多案件叠加、大 PDF 整文件入内存或账户级错误反复重试。失败材料可在账户恢复后整案重试。
-
-### 💬 反馈通道
-
-App 内右下「💬 反馈」按钮 → 自动收集脱敏诊断信息(版本 / OS / provider / 计数 / 最近失败文件名,**不含案件名 / 当事人 / 文档内容**)→ 用户确认后可匿名上传给维护者,也可只生成本地 MD 自行发送。匿名 client_id 仅用于关联同一设备的多次反馈。
-
-### 💰 DeepSeek 余额监控
-
-右上角 chip 显示当日消费 + 当前余额,5 分钟周期自动刷新,< ¥5 时变橙色警示。
-
-## 隐私铁律
-
-- 原文件**只读、原地不动**:工具只记录路径,不复制、不移动、不重命名
-- 抽取出的结构化数据、报告、数据库存在本机 `~/Library/Application Support/CaseBoard/`
-- ⚠️ 但**默认走云端**:文本抽取 / OCR 会把文档内容发往 DeepSeek / MinerU 处理(介意请改用本机模型)
-- API key / token 永远不进代码、不入 git;只存本机 `settings.json`(后续升 Keychain)
-- 反馈只在用户明确点击上传后发送脱敏诊断;也可选择只生成本地 MD
-- MCP 接入需要在 App 内显式授权,记录在 `mcp_clients` 表
-
-## 安装
-
-[lawtools.top](https://lawtools.top) 现在提供的是新一代「案件看板 New」(0.5)安装包,与老版并排安装、数据互不影响;0.4 安装包已停止分发。以下是 0.4 老版的安装说明,留作参考。
-
-macOS 包暂未做 Developer ID 公证。安装后若系统提示“已损坏”或无法验证,按 dmg 内《请先阅读》执行:
+- **框架**：Tauri 2 + React 19 + TypeScript + Rust + SQLite
+- **构建前提**：Node.js 20+、Rust Toolchain（stable）、macOS Xcode Command Line Tools 或 Windows MSVC + WebView2
 
 ```bash
-xattr -cr /Applications/案件看板.app
+git clone https://github.com/leo123-tto/case-board.git
+cd case-board
+npm install
+npm run tauri dev      # 本地开发运行
+npm run tauri build    # 打包桌面应用
 ```
 
-然后重新打开;也可到「系统设置 → 隐私与安全」确认仍要打开。
+---
 
-系统要求:macOS 11+ / Windows 10+。
+## 隐私、联网边界与人工复核声明
 
-## 技术栈
+1. **不动你的源文件**：软件仅只读访问用户选择的本地案件文件夹，不改动原件；派生索引与数据库存在用户本机。
+2. **本地优先不等于永不联网**：案件材料不经过软件作者服务器。启用云端大模型（如 DeepSeek）、云端 OCR 或法律数据库时，任务所需内容会按你的配置直接发送给对应服务商（费用由服务商按量收取）。支持自定义兼容接口以接入自部署本地模型。
+3. **非法律意见**：AI 提取的案情、期限、法条、案例与起草的文书均须由执业律师人工核对确认。
 
-| 层 | 选型 |
-|:---|:---|
-| 桌面壳 | [Tauri 2](https://tauri.app/) |
-| 后端核心 | Rust + Tokio |
-| 数据库 | SQLite + [sqlx](https://github.com/launchbadge/sqlx) |
-| 前端 | React 19 + TypeScript + [Vite 7](https://vitejs.dev/) |
-| UI | Tailwind v4 + [shadcn/ui](https://ui.shadcn.com/) |
-| 本地 LLM | llama.cpp + MiniCPM-V 4.6(可选) |
-| 云端 LLM | DeepSeek `v4-flash` / `v4-pro`(可选) |
-| OCR | MinerU 在线 / 本机视觉模型(任选) |
+---
 
-详细架构与决策见各模块源码注释。
+## 常见问题 FAQ
 
-## 开发
+- **Q：下载 0.5 新版后，Mac 提示「无法验证开发者 / 已损坏」或 Windows 提示「已保护你的电脑」怎么办？**  
+  A：因为未购买苹果/微软付费代码签名证书，首次拦截属正常现象，安装包没坏。请只从 `lawtools.top` 下载，按 [安装教程](https://lawtools.top/install/index.html) 放行，或让 WorkBuddy 等 AI 软件按 [`agent.txt`](https://lawtools.top/install/agent.txt) 代装。
+- **Q：我在用 0.4 老版，怎么升级到 0.5 新版？**  
+  A：0.5 是推倒重写的「案件看板 New」，不会通过 0.4 的检查更新自动升级，直接去 [lawtools.top/download](https://lawtools.top/download/index.html) 安装即可，新老版本并排共存、数据互不影响。
+- **Q：为什么本仓库 0.4.x 源码不接受新功能 PR？**  
+  A：0.4.x 已作为历史源码留档，日常功能演进集中在 0.5 案件看板 New；欢迎提使用反馈与文档修正。
 
-### 环境要求
+---
 
-- Node 20+ · pnpm 10+ · Bun 1.3.10（构建内置 Pi Runtime）
-- Rust 1.80+(`rustup install stable`)
-- macOS Xcode Command Line Tools(`xcode-select --install`)
+## English Summary
 
-### 启动开发模式
+**CaseBoard (案件看板)** is a **local-first lawyer case management desktop app and Legal AI workbench** built for Chinese solo practitioners and boutique litigation teams (macOS Apple Silicon & Windows 64-bit).
 
-```bash
-pnpm install
-pnpm tauri dev
-```
+- **Read-only on original case files**: Point CaseBoard to your existing local case folders—it never moves, renames, or overwrites your original documents.
+- **Three core workflows (v0.5 "CaseBoard New")**: End-to-end litigation & enforcement tracking (hearings, deadlines, asset preservation renewals), project-based legal drafting with Word export, and an autonomous Agent powered by your local legal knowledge base.
+- **BYOK (Bring Your Own Key), zero platform credit lock-in**: The desktop installer is free and continuously updated. Cloud LLM inference (DeepSeek, OpenAI-compatible, or self-hosted models), OCR, and legal database APIs connect directly to your own provider accounts.
+- **What's in this repository**: This repository preserves the open source code of **CaseBoard v0.4.x** (Tauri 2 + React 19 + Rust, licensed under PolyForm Noncommercial 1.0.0). For the latest rewritten **v0.5 free binary**, live interactive web demo, and documentation, visit **[https://lawtools.top/](https://lawtools.top/?utm_source=github&utm_medium=readme&utm_campaign=caseboard)**.
 
-启动后会弹出原生窗口,支持热重载。前端改了立即生效;Rust 改了会重新编译后重启窗口。
+---
 
-### 打包 dmg
+## 作者与更多开源项目
 
-```bash
-bash scripts/release.sh aarch64   # Apple Silicon
-bash scripts/release.sh x86_64    # Intel 交叉编译
-```
+- **作者**：刘成（笔名「不折腾的刘律」），上海邦信阳律师事务所合伙人，2016 年起执业，主做民商事诉讼与执行，微信公众号「零代码法律人」主理人。
+- **产品官网与免费法律计算器**：[https://lawtools.top/](https://lawtools.top/)
+- **作者个人网站与 90+ 篇法律 AI 实战文章**：[https://ajkb.app/](https://ajkb.app/)
+- **更多开源作品**：
+  - [legal-ai](https://github.com/leo123-tto/legal-ai) — 中国法律人本地 AI 知识库与元典检索 Agent 技能包（MIT）
+  - [mempack](https://github.com/leo123-tto/mempack) — 记忆行李箱：跨 AI 个人记忆收回与启动包技能（MIT）
+  - [deck-kit](https://github.com/leo123-tto/deck-kit) — 演讲者遥控大屏视频的断网可用网页幻灯（AGPL-3.0）
+  - [claudio](https://github.com/leo123-tto/claudio) — 大模型当 DJ 的可自部署网页版个人 AI 电台（MIT）
+  - [api-usage-monitor](https://github.com/leo123-tto/api-usage-monitor) — 隐私优先的 macOS 菜单栏 AI 用量监控工具（Apache-2.0）
 
-分别产出 Apple Silicon 的 `aarch64` 与 Intel 的 `x64` DMG，同时生成带签名的 App updater 包。
+## License
 
-### 测试 / 质量基线
-
-```bash
-cargo fmt --all -- --check
-cargo clippy --all-targets -- -D warnings
-pnpm exec tsc --noEmit && pnpm build
-```
-
-### Windows / Linux
-
-Windows x64 已进入正式发版矩阵,由 GitHub Actions 构建 NSIS 安装包并执行启动冒烟;路径、Ctrl 快捷键、npm `.cmd`、配置目录、Cookie 与资料包等共性兼容已处理。Linux 尚未进入官方发布矩阵,欢迎提交不含真实案件 fixture 的 PR。
-
-## 项目结构
-
-```
-caseboard/
-├── src/                          # React 前端
-│   ├── components/               # 全局组件(ModuleTabs / HomeView / 弹窗)
-│   ├── modules/                  # 三大模块
-│   │   ├── litigation/           # 诉讼(包含案件状态机 inferStatus)
-│   │   ├── transaction/          # 非诉(字段框架 + 访谈)
-│   │   └── tools/                # 5 个法律工具(纯 React 重写)
-│   └── lib/                      # 跨模块共享:api / types / utils / caseSnapshot
-├── src-tauri/                    # Rust 后端
-│   ├── src/
-│   │   ├── db/                   # SQLite + aggregator
-│   │   ├── ingest/               # 扫描 / OCR / pipeline
-│   │   ├── llm/                  # 本机 / 云端 LLM 客户端
-│   │   ├── feedback/             # 反馈 MD 生成
-│   │   ├── deepseek/             # DeepSeek 余额管理
-│   │   ├── lifecycle/            # 本机 llama-server 自启
-│   │   ├── settings.rs           # 本机配置读写
-│   │   └── lib.rs                # Tauri commands
-│   └── migrations/               # SQLite migrations（只增不改）
-├── scripts/release.sh            # 一键打 dmg
-└── public/                       # 静态资源(图标 / svg)
-```
-
-## 状态
-
-- ✅ 0.4.x 是最终开源大版，源码最后同步到 v0.4.18（见 Releases）；欢迎在此基线上提 PR 或继续定制
-- 🆕 新一代「案件看板 New」(0.5)为闭源免费软件，下载见 [lawtools.top](https://lawtools.top)
-- 🐢 个人项目节奏:issue / PR 会看,但不承诺响应时限;Linux 适配欢迎 PR
-
-## 反馈 & 贡献
-
-- 用户反馈:App 右下角 💬 反馈按钮 → 预览脱敏诊断 → 可匿名上传，也可只保存本地 MD
-- 安全问题:见 [SECURITY.md](./SECURITY.md)
-- 行为准则:见 [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)
-- 贡献指南:见 [CONTRIBUTING.md](./CONTRIBUTING.md)
-
-## License · 授权
-
-本项目以 **PolyForm Noncommercial License 1.0.0** 授权(源码公开、非 OSI 「开源」,属源码可见许可)。
-
-- ✅ **免费**:个人、学习、研究、教育、非营利组织、政府机构等**一切非商业用途**,可自由使用、修改、分发。
-- 💼 **商业用途须授权**:任何商业目的的使用,必须事先取得版权人**书面商业授权**。
-  - 商业授权洽谈:通过本仓库 GitHub Issues 联系,或加作者微信(扫码请注明「CaseBoard 商业授权」):
-
-    <img src="./.github/assets/wechat-qr.png" alt="作者微信二维码" width="160">
-
-
-完整条款见 [LICENSE](./LICENSE) 和 [NOTICE](./NOTICE)。
-
-Copyright © 2026 江苏漫修(无锡)律师事务所 · 刘成律师
+本仓库 `0.4.x` 源码采用 [PolyForm Noncommercial License 1.0.0](./LICENSE)（非商业用途免费；商业分发、二次上架销售或企业级私有化商用需获得作者另行授权）。

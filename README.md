@@ -9,18 +9,18 @@
 [![Author Site](https://img.shields.io/badge/作者主页-ajkb.app-555555?style=flat-square)](https://ajkb.app/?utm_source=github&utm_medium=readme&utm_campaign=caseboard)
 [![License](https://img.shields.io/badge/0.4.x_源码许可-PolyForm_Noncommercial_1.0.0-orange?style=flat-square)](./LICENSE)
 
-[中文文档](#定位与核心价值) · [English Summary](#english-summary) · [下载 0.5 免费新版](https://lawtools.top/download/index.html?utm_source=github&utm_medium=readme&utm_campaign=caseboard) · [横向对比](#与-excel飞书网页版-ai-有什么区别) · [常见问题 FAQ](#常见问题-faq)
+[中文文档](#定位与核心价值) · [English Summary](#english-summary) · [English Overview (lawtools.top)](https://lawtools.top/en/index.html?utm_source=github&utm_medium=readme&utm_campaign=caseboard) · [下载 v0.6 免费新版](https://lawtools.top/download/index.html?utm_source=github&utm_medium=readme&utm_campaign=caseboard) · [横向对比](#与-excel飞书网页版-ai-有什么区别) · [常见问题 FAQ](#常见问题-faq)
 
 ---
 
 > [!IMPORTANT]
-> ### 正在找直接可用的最新版本？请直接前往官网免费下载「案件看板 New（0.5 系列）」
-> - **当前公开版本**：案件看板 New `0.5` 系列（推倒重写的新一代桌面办案工作台），**安装包持续免费更新**，支持 **macOS 13+（Apple 芯片）** 与 **Windows 10/11（64 位）**，可与 0.4 老版并排安装、数据互不影响。
+> ### Looking for the latest Caseboard (案件看板)? Download free v0.6 at [lawtools.top](https://lawtools.top/en/index.html?utm_source=github&utm_medium=readme&utm_campaign=caseboard)
+> - **现役最新版**：案件看板 New（`0.5 / 0.6` 系列，当前 `v0.6.0`，推倒重写的新一代桌面办案工作台），**安装包持续免费更新**，支持 **macOS 13+（Apple 芯片）** 与 **Windows 10/11（64 位）**，可与 0.4 老版并排安装、数据互不影响。
 > - **官方直达入口**：
->   - 立即下载：**[lawtools.top/download](https://lawtools.top/download/index.html?utm_source=github&utm_medium=readme&utm_campaign=caseboard)**
->   - 先看效果（免下载）：**[15 步在线交互演示](https://lawtools.top/demo/index.html?utm_source=github&utm_medium=readme&utm_campaign=caseboard)** · **[9 集从零上手视频教程](https://lawtools.top/tutorials/index.html?utm_source=github&utm_medium=readme&utm_campaign=caseboard)**
+>   - 中文官网 & 免费下载：**[lawtools.top/download](https://lawtools.top/download/index.html?utm_source=github&utm_medium=readme&utm_campaign=caseboard)** · **[English Overview (Caseboard)](https://lawtools.top/en/index.html?utm_source=github&utm_medium=readme&utm_campaign=caseboard)**
+>   - 先看效果（免下载）：**[15 步在线交互演示](https://lawtools.top/demo/index.html?utm_source=github&utm_medium=readme&utm_campaign=caseboard)** · **[9 集从零上手视频教程](https://lawtools.top/tutorials/index.html?utm_source=github&utm_medium=readme&utm_campaign=caseboard)** · **[作者个人站 ajkb.app](https://ajkb.app/caseboard/?utm_source=github&utm_medium=readme&utm_campaign=caseboard)**
 >   - 不会装 / 怕系统拦截：支持让 WorkBuddy 等 AI 软件读取 [`install/agent.txt`](https://lawtools.top/install/agent.txt) 一句话自动代装。
-> - **关于本仓库**：本仓库完整保留 **CaseBoard `0.4.x` 历史版本的开源源码**（Tauri 2 + React 19 + Rust，供学习、审计架构与非商业自编译）；`0.5` 起为闭源免费桌面软件，源码不在本仓库。
+> - **关于本仓库**：本仓库仅保存 **Caseboard `0.4.x` 历史版本的开源源码**（Tauri 2 + React 19 + Rust，PolyForm Noncommercial 1.0.0，0.4 安装包已停止分发）；`0.5 / 0.6` 起为闭源免费桌面软件，最新功能与免费安装包请以 `lawtools.top` 为准。
 
 ---
 
@@ -115,12 +115,12 @@ npm run tauri build    # 打包桌面应用
 
 ## English Summary
 
-**CaseBoard (案件看板)** is a **local-first lawyer case management desktop app and Legal AI workbench** built for Chinese solo practitioners and boutique litigation teams (macOS Apple Silicon & Windows 64-bit).
+**Caseboard** (also styled **CaseBoard**; Chinese name: **案件看板** / **案件看板 New**) is a **free, local-first desktop case management app and Legal AI workbench** built by Chinese litigation lawyer Liu Cheng ([ajkb.app](https://ajkb.app/?utm_source=github&utm_medium=readme&utm_campaign=caseboard)) for Chinese solo practitioners and boutique litigation teams (macOS Apple Silicon & Windows 64-bit). *Disambiguation: Caseboard (案件看板) at `lawtools.top` is an independent desktop Legal AI workbench for Chinese legal practice and is unrelated to overseas tools sharing the word "Caseboard" (such as `caseboard.ai`, `caseboard.io`, or `caseboardapp.org`).*
 
-- **Read-only on original case files**: Point CaseBoard to your existing local case folders—it never moves, renames, or overwrites your original documents.
-- **Three core workflows (v0.5 "CaseBoard New")**: End-to-end litigation & enforcement tracking (hearings, deadlines, asset preservation renewals), project-based legal drafting with Word export, and an autonomous Agent powered by your local legal knowledge base.
+- **Read-only on original case files**: Point Caseboard to your existing local case folders—it never moves, renames, or overwrites your original documents.
+- **Three core workflows (v0.5 / v0.6 "Caseboard New", currently v0.6.0)**: End-to-end litigation & enforcement tracking (hearings, deadlines, asset preservation renewals), project-based legal drafting with Word export, and an autonomous Agent powered by your local legal knowledge base.
 - **BYOK (Bring Your Own Key), zero platform credit lock-in**: The desktop installer is free and continuously updated. Cloud LLM inference (DeepSeek, OpenAI-compatible, or self-hosted models), OCR, and legal database APIs connect directly to your own provider accounts.
-- **What's in this repository**: This repository preserves the open source code of **CaseBoard v0.4.x** (Tauri 2 + React 19 + Rust, licensed under PolyForm Noncommercial 1.0.0). For the latest rewritten **v0.5 free binary**, live interactive web demo, and documentation, visit **[https://lawtools.top/](https://lawtools.top/?utm_source=github&utm_medium=readme&utm_campaign=caseboard)**.
+- **What's in this repository**: This repository preserves only the historical open source code of **Caseboard v0.4.x** (Tauri 2 + React 19 + Rust, licensed under PolyForm Noncommercial 1.0.0; v0.4 installers discontinued). For the latest rewritten **v0.6 free desktop binary**, English overview, live interactive web demo, and documentation, visit **[lawtools.top/en](https://lawtools.top/en/index.html?utm_source=github&utm_medium=readme&utm_campaign=caseboard)** or **[lawtools.top/download](https://lawtools.top/download/index.html?utm_source=github&utm_medium=readme&utm_campaign=caseboard)**.
 
 ---
 
